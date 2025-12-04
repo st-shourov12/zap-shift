@@ -8,6 +8,9 @@ import Login from '../Pages/Auth/Login';
 import Register from '../Pages/Auth/Register';
 import PrivateRoute from './PrivateRoute';
 import Rider from '../Pages/Rider/Rider';
+import SendPercel from '../Pages/SendPercel/SendPercel';
+import DashBoardLayout from '../LayOut/DashBoardLayout';
+import Myparcels from '../Pages/Dashboard/MyParcels/Myparcels';
 
 export const router = createBrowserRouter([
   {
@@ -21,6 +24,11 @@ export const router = createBrowserRouter([
         {
           path : 'rider',
           element : <PrivateRoute><Rider /></PrivateRoute>
+        },
+        {
+          path : 'send-percel',
+          element : <PrivateRoute><SendPercel /></PrivateRoute>,
+          loader : () => fetch('/serviceCenters.json').then(r=>r.json())
         },
         {
             path:'coverage',
@@ -46,6 +54,17 @@ export const router = createBrowserRouter([
       {
         path: 'Login'
       },
+    ]
+  },
+  {
+    path: 'dashboard' ,
+    element : <PrivateRoute><DashBoardLayout /></PrivateRoute>,
+    children: [
+      {
+        path: 'my-parcels',
+        Component: Myparcels
+
+      }
     ]
   }
 ]);
